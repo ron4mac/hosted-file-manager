@@ -3,7 +3,7 @@
 * @package		hosted-file-manager
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		4.0.0
+* @since		4.1.0
 */
 defined('EXEC_HFM') or die('Access denied');
 
@@ -31,7 +31,7 @@ if (!empty($_FILES['croppedImage'])) {
 	}
 	exit();
 }
-
+$jsver = $cfg->val('jsver');
 $frefp = dirname($fref).'/';
 $fname = basename($fref);
 $fnamwe = pathinfo($fname, PATHINFO_FILENAME);
@@ -70,9 +70,9 @@ header('Cache-Control: no-cache');
 		#snding { display:none; }
 	</style>
 	<script src="//cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.0/cropper.min.js"></script>
-	<script src="//rjcrans.net/rjlibs/dlog/dialog.js" type="text/javascript"></script>
-	<script src="//rjcrans.net/rjlibs/cmmn/common.js" type="text/javascript"></script>
-	<script src="<?=BASE_URL?>/static/js/fmxui<?$cfg->val('jsver')?>.js" type="text/javascript"></script>
+	<script src="//rjcrans.net/rjlibs/dlog/dialog<?$jsver?>.js" type="text/javascript"></script>
+	<script src="//rjcrans.net/rjlibs/cmmn/common<?$jsver?>.js" type="text/javascript"></script>
+	<script src="<?=BASE_URL?>/static/js/fmxui<?$jsver?>.js" type="text/javascript"></script>
 	<script>
 		var imgfb = "<?=$frefp?>";
 		var imgfn = "<?=$fname?>";

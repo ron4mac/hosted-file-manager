@@ -3,13 +3,14 @@
 * @package		hosted-file-manager
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		4.0.7
+* @since		4.1.0
 */
 defined('EXEC_HFM') or die('Access denied');
 
 // get count of trash files
 $trshs = @scandir(BASE_DIR.'/tmp/Trash');
 $trshc = ($trshs && count($trshs)>2) ? ('('.(count($trshs)-2).')') : '';
+$jsver = $cfg->val('jsver');
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -22,9 +23,9 @@ $trshc = ($trshs && count($trshs)>2) ? ('('.(count($trshs)-2).')') : '';
 	<link rel="stylesheet" type="text/css" href="static/css/css.php" />
 	<link rel="stylesheet" href="//rjcrans.net/rjlibs/dlog/dialog.css" />
 	<link rel="stylesheet" href="//rjcrans.net/rjlibs/cntx/context.css" />
-	<script src="//rjcrans.net/rjlibs/cmmn/common.js" type="text/javascript"></script>
-	<script src="//rjcrans.net/rjlibs/cntx/context.js" type="text/javascript"></script>
-	<script src="//rjcrans.net/rjlibs/dlog/dialog.js" type="text/javascript"></script>
+	<script src="//rjcrans.net/rjlibs/cmmn/common<?=$jsver?>.js" type="text/javascript"></script>
+	<script src="//rjcrans.net/rjlibs/cntx/context<?=$jsver?>.js" type="text/javascript"></script>
+	<script src="//rjcrans.net/rjlibs/dlog/dialog<?=$jsver?>.js" type="text/javascript"></script>
 	<script src="static/js/js.php" type="text/javascript"></script>
 	<script type="text/javascript">
 	if (!window.fetch) alert("This web browser is not new enough to properly run this version of the File Manager");
@@ -113,7 +114,7 @@ if ($pDir) {
 		</li>
 		<li><a href="#" data-mnu="upld" data-ctx="uplCtx">upload</a></li>
 		<li><a href="#" data-mnu="webv">webview</a></li>
-		<li>&nbsp;&nbsp;&nbsp;||&nbsp;</li>
+<?php if ($cfg->val('dev_mode')) : ?>
 		<li class="drpm">
 			<a href="#" data-mnu="mnu">develop</a>
 			<ul class="fallback">
@@ -122,19 +123,18 @@ if ($pDir) {
 				<li><a href="#" data-mnu="mmiz">minify(.js)</a></li>
 				<li><a href="#" data-mnu="sql3">sqlite3</a></li>
 <?php
-	if ($cfg->val('dev_mode')) {
-		$toofiles = glob('src/Etc/tools/*.php');
-		if ($toofiles) {
-			echo '<li class="mnusep"></li>';
-			foreach ($toofiles as $tool) {
-				$tooln = pathinfo($tool, PATHINFO_FILENAME);
-				echo '<li><a href="#" data-mnu="tool" data-tool="'.$tooln.'">'.$tooln.'</a></li>';
-			}
+	$toofiles = glob('src/Etc/tools/*.php');
+	if ($toofiles) {
+		echo '<li class="mnusep"></li>';
+		foreach ($toofiles as $tool) {
+			$tooln = pathinfo($tool, PATHINFO_FILENAME);
+			echo '<li><a href="#" data-mnu="tool" data-tool="'.$tooln.'">'.$tooln.'</a></li>';
 		}
 	}
 ?>
 			</ul>
 		</li>
+<?php endif; ?>
 		<li><a href="#" data-mnu="fmxi">?</a></li>
 	</ul>
 	</nav>
@@ -150,7 +150,7 @@ if ($pDir) {
 	</table>
 </form>
 <div id="footerPop">
-<?php if ($cfg->val('fmx_ui_cli')) : ?>
+<?php if ($cfg->val('fmx_ui_cli') or $cfg->val('dev_mode')) : ?>
 	<i id="footerPopButton" class="fa fa-bars fa-2x" aria-hidden="true"></i>
 <?php endif; ?>
 	<div id="footerPopContent">

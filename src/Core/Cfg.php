@@ -34,7 +34,7 @@ class Cfg extends CfgLoader
 abstract class CfgLoader
 {
 	protected array $cfg = [
-		'fmxVersion' => '4.0.7 - November 2026',
+		'fmxVersion' => '4.1.0 - December 2026',
 		// Developer mode
 		'dev_mode' => false,
 		'jsver' => '',

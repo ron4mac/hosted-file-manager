@@ -3,7 +3,7 @@
 * @package		hosted-file-manager
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		4.0.0
+* @since		4.1.0
 */
 defined('EXEC_HFM') or die('Access denied');
 
@@ -108,7 +108,7 @@ if ($input->post('act')) {
 	exit();
 }
 
-function display_archive ($av, $fpath, $fref): void
+function display_archive ($av, $fpath, $fref, $cfg): void
 {
 	$dsp = new MyArchiveView(basename($fpath));
 
@@ -165,11 +165,11 @@ function display_archive ($av, $fpath, $fref): void
 	ob_end_clean();
 	$body .= '</div>';
 	
-	$scrt = '<script src="//rjcrans.net/rjlibs/cmmn/common.js" type="text/javascript"></script>';
+	$scrt = '<script src="//rjcrans.net/rjlibs/cmmn/common'.$cfg->val('jsver').'.js" type="text/javascript"></script>';
 	$dsp->display($body, $scrt);
 }
 
-display_archive($arcvue, $fpath, $fref);
+display_archive($arcvue, $fpath, $fref, $cfg);
 
 
 abstract class MyArcView
