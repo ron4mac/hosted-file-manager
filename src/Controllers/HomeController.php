@@ -3,7 +3,7 @@
 * @package		hosted-file-manager
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		4.0.5
+* @since		4.1.1
 */
 namespace Rjc\Hfm\Controllers;
 
@@ -62,7 +62,7 @@ class HomeController
 		}
 //$this->msg = '<xmp>'.print_r((new Cfg())->all_val(), true).'</xmp>';
 		$m = new HomeModel($cfg);
-		$flist = $m->index($input, $this->rDir, '');
+		$flist = $m->index($input, $this->rDir, $this->srtBy);
 		App::render('home', [
 			'input' => $input,
 			'cfg' => $cfg,

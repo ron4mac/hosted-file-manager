@@ -3,7 +3,7 @@
 * @package		hosted-file-manager
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		4.0.0
+* @since		4.1.1
 */
 namespace Rjc\Hfm\Models;
 
@@ -45,6 +45,8 @@ class HomeModel
 		if ($dFiles === false) {
 			$error = error_get_last();
 			echo '<span style="color:red">Could not read directory: '.$rDir.'<br />Error: '.$error['message'].'</span>';	//Error("Could not read directory $rDir: $!");
+		} else {
+			if (strpos('nms', $srtBy[0])) usort($dFiles, [$this,'cmpF'.$srtBy]);
 		}
 		return $dFiles;
 	}

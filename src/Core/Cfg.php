@@ -3,7 +3,7 @@
 * @package		hosted-file-manager
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		4.0.7
+* @since		4.1.1
 */
 namespace Rjc\Hfm\Core;
 
@@ -34,7 +34,7 @@ class Cfg extends CfgLoader
 abstract class CfgLoader
 {
 	protected array $cfg = [
-		'fmxVersion' => '4.1.0 - December 2026',
+		'fmxVersion' => '4.1.1 - December 2026',
 		// Developer mode
 		'dev_mode' => false,
 		'jsver' => '',
