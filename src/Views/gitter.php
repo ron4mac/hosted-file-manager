@@ -3,7 +3,7 @@
 * @package		hosted-file-manager
 * @copyright	Copyright (C) 2022-2026 RJCreations. All rights reserved.
 * @license		GNU General Public License version 3 or later; see LICENSE.txt
-* @since		4.0.5
+* @since		4.1.5
 */
 defined('EXEC_HFM') or die('Access denied');
 
@@ -205,7 +205,7 @@ header('Cache-Control: no-cache');
 	function doDnld () {
 		var dlframe = document.createElement("iframe");
 		// set source to desired file
-		dlframe.src = "gitter.php?<?=$input->server('QUERY_STRING')?>&dnld=1";
+		dlframe.src = "gitter?<?=$input->server('QUERY_STRING')?>&dnld=1";
 		// This makes the IFRAME invisible to the user.
 		dlframe.style.display = "none";
 		// Add the IFRAME to the page.  This will trigger the download
